@@ -19,7 +19,7 @@ resource "google_cloud_scheduler_job" "lab_cleanup" {
 
   http_target {
     http_method = "POST"
-    uri         = "https://${google_cloud_run_domain_mapping.default.name}/api/scheduler/cleanup"
+    uri         = "https://${google_cloud_run_domain_mapping.api.name}/api/scheduler/cleanup"
 
     headers = {
       "x-cloud-scheduler-secret" = random_password.cloud_scheduler_secret.result
