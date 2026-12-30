@@ -9,6 +9,10 @@ terraform {
       source  = "hashicorp/google-beta"
       version = "7.7.0"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.0"
+    }
   }
   backend "gcs" {
     bucket = "festive-dolphin-483819-i1-tfstate"

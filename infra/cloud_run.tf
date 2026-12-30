@@ -36,6 +36,11 @@ resource "google_cloud_run_v2_service" "ks-portfolio" {
         value = "(default)"
       }
 
+      env {
+        name  = "ALLOWED_CORS_ORIGINS"
+        value = "https://ks-infra.dev"
+      }
+
       dynamic "env" {
         for_each = google_secret_manager_secret.secrets
         content {
@@ -87,4 +92,19 @@ resource "google_cloud_run_domain_mapping" "default" {
   spec {
     route_name = google_cloud_run_v2_service.ks-portfolio.name
   }
+}
+
+resource "google_cloud_run_domain_mapping" "api" {
+  location = var.region
+  name     = "api.ks-infra.dev"
+
+  metadata {
+    namespace = var.project_id
+  }
+
+  spec {
+    route_name = google_cloud_run_v2_service.ks-portfolio.name
+  }
+
+  depends_on = [cloudflare_dns_record.api]
 }
