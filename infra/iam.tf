@@ -137,20 +137,6 @@ moved {
   to   = google_secret_manager_secret_iam_member.accessor["SLACK_CHANNEL_ID"]
 }
 
-# --- Migracja Wersji (Zachowanie kluczy) ---
-moved {
-  from = google_secret_manager_secret_version.loki_host_initial
-  to   = google_secret_manager_secret_version.secret_versions["LOKI_HOST"]
-}
-moved {
-  from = google_secret_manager_secret_version.loki_username_initial
-  to   = google_secret_manager_secret_version.secret_versions["LOKI_USERNAME"]
-}
-moved {
-  from = google_secret_manager_secret_version.loki_password_initial
-  to   = google_secret_manager_secret_version.secret_versions["LOKI_PASSWORD"]
-}
-
 # --- Migracja Rol Projektowych (Ujednolicenie nazw) ---
 moved {
   from = google_project_iam_member.firestore_access
